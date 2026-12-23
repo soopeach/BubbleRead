@@ -1,0 +1,6 @@
+.build/
+*.key
+*.pem
+.DS_Store
+*.app/
+*.zip
