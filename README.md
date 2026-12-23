@@ -4,7 +4,7 @@ A menu bar app for reading English comics on Apple Silicon Macs with macOS 15 or
 
 ## Install
 
-Download the **BubbleRead-Install** ZIP from [Releases](https://github.com/soopeach/BubbleRead/releases/latest), unzip and open BubbleRead-Install. Save any unfinished translations before replacing an older version. These personal builds are locally signed and have no Apple notarization. macOS may block first launch or request screen recording permission again.
+Download the **BubbleRead-Install** ZIP from [Releases](https://github.com/soopeach/BubbleRead/releases/latest), unzip and open BubbleRead-Install. Save any unfinished translations before replacing an older version. The 0.5.1 release app and installer are signed with Developer ID and notarized by Apple. macOS may ask for screen recording permission again. Local development builds use ad hoc signatures.
 
 ## Read and review
 
@@ -22,4 +22,4 @@ Starting with 0.5.0, Sparkle checks GitHub Releases periodically while the app i
 
 Use Xcode 26 or compatible Swift tools on macOS. Run `bash build.sh` to download the pinned Sparkle release, verify its checksum, build and run local tests. Run `bash installer.sh` for the optional installer. Sparkle's license is bundled with the app.
 
-Maintainers increment both version fields, rebuild, then run `BR_SIGNING_KEY=/absolute/private/path bash package.sh`. Publish the app ZIP, installer ZIP and appcast.xml from .build together as a stable GitHub release tagged v followed by the short version. Never commit a signing key. Forks must supply their own update URL and public key before distributing builds.
+Maintainers increment both version fields, rebuild, sign nested components and the app with Developer ID, notarize and staple the app, then run `BR_SIGNING_KEY=/absolute/private/path bash package.sh`. Rebuild the installer using the stapled app, sign and notarize the installer, staple it and repackage it with ditto. Publish the app ZIP, installer ZIP and appcast.xml from .build together as a stable GitHub release tagged v followed by the short version. Never commit a signing key. Forks must supply their own update URL and public key before distributing builds.

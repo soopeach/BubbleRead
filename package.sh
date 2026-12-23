@@ -13,7 +13,7 @@ archive="BubbleRead-$v.zip"
 swiftc -module-cache-path "${TMPDIR:-/tmp}/BubbleSwiftCache" Sign.swift -o .build/sign
 cd .build
 rm -f "$archive"
-zip -qryX "$archive" BubbleRead.app -x '*/._*' '*/.DS_Store'
+ditto -c -k --keepParent BubbleRead.app "$archive"
 sig=$(./sign sign "$BR_SIGNING_KEY" "$pub" "$archive")
 bytes=$(stat -f %z "$archive")
 cat > appcast.xml <<XML
